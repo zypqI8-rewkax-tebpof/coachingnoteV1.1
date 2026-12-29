@@ -16,18 +16,40 @@
     <meta name="theme-color" content="#000000" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="mobile-web-app-capable" content="yes" />
-    <meta
-      name="apple-mobile-web-app-status-bar-style"
-      content="black-translucent"
-    />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="CoachingNote" />
 
-    <!-- Estilos de la animación de bienvenida (splash) -->
+    <!-- Fix navbar borroso en iOS y estilos de la animación de bienvenida (splash) -->
     <style>
+      :root {
+        /* Cambia este color si el fondo sólido de tu navbar NO es negro */
+        --cn-topbar-bg: #000000;
+      }
+
       html,
       body {
         margin: 0;
-        background-color: #000000;
+        background-color: var(--cn-topbar-bg);
+      }
+
+      /* En modo app instalada (iOS), fija una franja opaca >= 12px arriba
+         para desactivar el efecto borroso del borde superior */
+      @media (display-mode: standalone) {
+        body::before {
+          content: "";
+          position: fixed;
+          top: 0;
+          left: 0;
+          right: 0;
+          height: max(env(safe-area-inset-top, 0px), 12px);
+          background-color: var(--cn-topbar-bg);
+          z-index: 99990;
+          pointer-events: none;
+        }
+
+        body {
+          padding-top: max(env(safe-area-inset-top, 0px), 12px);
+        }
       }
 
       #cn-splash {
@@ -90,9 +112,8 @@
         height: 96px;
         border-radius: 24px;
         object-fit: cover;
-        border: 1px solid rgba(255, 255, 255, 0.1);
         box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75),
-          0 0 24px rgba(132, 204, 22, 0.12);
+          0 0 24px rgba(132, 204, 22, 0.14);
       }
 
       .cn-brand-text {
@@ -199,7 +220,7 @@
       <div class="cn-logo-wrap">
         <div class="cn-logo-glow"></div>
         <img
-          src="./pwa-192x192.png"
+          src="./CN.svg"
           alt="Logo CoachingNote"
           class="cn-logo-img"
         />
