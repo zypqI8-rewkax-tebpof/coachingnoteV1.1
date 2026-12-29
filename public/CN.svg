@@ -1,8 +1,30 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="CN.">
-  <rect width="256" height="256" rx="56" fill="#000000" />
-  <g transform="translate(23 76)">
-    <path fill="#FFFFFF" d="M88.6 39A45 52 0 1 0 88.6 65H66A23 32 0 1 1 66 39Z" />
-    <path fill="#FFFFFF" d="M97 102V2h23l38 66V2h21v100h-23l-38-66v66Z" />
-    <circle cx="198" cy="90" r="12" fill="#86BC25" />
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="CoachingNote logo">
+  <defs>
+    
+    <linearGradient id="cn-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#141718" />
+      <stop offset="55%" stop-color="#0e1011" />
+      <stop offset="100%" stop-color="#090a0b" />
+    </linearGradient>
+
+    
+    <radialGradient id="cn-glow" cx="84%" cy="14%" r="68%">
+      <stop offset="0%" stop-color="#84cc16" stop-opacity="0.28" />
+      <stop offset="45%" stop-color="#84cc16" stop-opacity="0.08" />
+      <stop offset="100%" stop-color="#84cc16" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  
+  <rect x="7" y="7" width="498" height="498" rx="124" ry="124" fill="url(#cn-bg)" />
+  <rect x="7" y="7" width="498" height="498" rx="124" ry="124" fill="url(#cn-glow)" stroke="#2c2f33" stroke-width="14" />
+
+  
+  <path d="M 208.5 207.8 A 72 72 0 1 0 208.5 304.2" fill="none" stroke="#ffffff" stroke-width="38" stroke-linecap="round" stroke-linejoin="round" />
+
+  
+  <path d="M 269 328 L 269 184 L 359 328 L 359 184" fill="none" stroke="#ffffff" stroke-width="38" stroke-linecap="round" stroke-linejoin="round" />
+
+  
+  <circle cx="423" cy="322" r="25" fill="#84cc16" />
 </svg>
