@@ -1363,6 +1363,61 @@ body.theme-light .cn-empty-state {
 }
 
 /* ==========================================================================
+   Estructura y Fix de Sidebar en iPhone (footer siempre visible + safe area)
+   ========================================================================== */
+.cn-sidebar-header,
+.cn-sidebar-divider,
+.cn-sidebar-sync,
+.cn-sidebar-footer,
+.cn-sidebar-group,
+.cn-sidebar-scroll > .cn-sidebar-label {
+  flex-shrink: 0;
+}
+
+.cn-sidebar-scroll {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+
+.cn-sidebar-clients {
+  flex: 1 1 auto;
+  min-height: 60px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 991.98px) {
+  .cn-sidebar {
+    bottom: 0 !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: 100dvh !important;
+    overflow: hidden !important;
+    box-sizing: border-box;
+    padding-bottom: calc(14px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  /* Evita doble scroll en iOS: el cuerpo central scrollea como una sola lista */
+  .cn-sidebar-clients {
+    flex: 0 0 auto;
+    min-height: 0;
+    overflow-y: visible;
+  }
+
+  .cn-sidebar-overlay {
+    bottom: 0 !important;
+    height: auto !important;
+    max-height: 100dvh !important;
+  }
+}
+
+/* ==========================================================================
    Accesibilidad: respetar preferencia de movimiento reducido
    ========================================================================== */
 @media (prefers-reduced-motion: reduce) {

@@ -89,7 +89,7 @@ export default function Sidebar({
 
       <aside className={`cn-sidebar ${isOpenMobile ? 'open' : ''}`}>
         {/* Brand */}
-        <div className="d-flex align-items-center justify-content-between mb-3 px-2">
+        <div className="cn-sidebar-header d-flex align-items-center justify-content-between mb-3 px-2">
           <div className="d-flex align-items-center gap-2 min-w-0">
             <BrandLogo variant="badge" height={34} />
             <div className="min-w-0">
@@ -112,187 +112,190 @@ export default function Sidebar({
           </button>
         </div>
 
-        {/* Workspace */}
-        <div className="cn-sidebar-label mb-1">Workspace</div>
-        <div className="d-flex flex-column gap-1">
-          <button
-            type="button"
-            className={`cn-nav-btn ${activeView === 'dashboard' ? 'active' : ''}`}
-            onClick={() => handleNav('dashboard')}
-          >
-            <span className="d-flex align-items-center gap-2">
-              <LayoutDashboard size={15} /> Dashboard
-            </span>
-          </button>
-
-          <button
-            type="button"
-            className={`cn-nav-btn ${activeView === 'notes' && selectedEngagementId === 'all' ? 'active' : ''}`}
-            onClick={() => handleNav('notes', 'all')}
-          >
-            <span className="d-flex align-items-center gap-2">
-              <ClipboardList size={15} /> Todas las Notas
-            </span>
-            <span className="cn-nav-badge">{openCountTotal}</span>
-          </button>
-
-          <button
-            type="button"
-            className={`cn-nav-btn ${activeView === 'engagements' ? 'active' : ''}`}
-            onClick={() => handleNav('engagements')}
-          >
-            <span className="d-flex align-items-center gap-2">
-              <Briefcase size={15} /> Engagements
-            </span>
-            <span className="cn-nav-badge">{engagements.length}</span>
-          </button>
-        </div>
-
-        <hr className="cn-sidebar-divider" />
-
-        {/* Clientes con tope + enlace Ver todos */}
-        <div className="d-flex align-items-center justify-content-between mb-1">
-          <span className="cn-sidebar-label">Clientes</span>
-          <button
-            type="button"
-            className="btn-cn-icon cn-tooltip cn-tooltip-end"
-            style={{ width: 24, height: 24, color: 'var(--cn-accent-text)' }}
-            data-tooltip="Nuevo engagement"
-            aria-label="Nuevo engagement"
-            onClick={() => handleAction(onOpenNewEngagement)}
-          >
-            <Plus size={15} />
-          </button>
-        </div>
-
-        <div className="d-flex flex-column gap-1 flex-grow-1" style={{ overflowY: 'auto', minHeight: 60 }}>
-          {visibleClients.map((eng) => {
-            const count = notes.filter((n) => n.engagementId === eng.id && n.status !== 'Cleared').length;
-            const isActive = activeView === 'notes' && selectedEngagementId === eng.id;
-
-            return (
-              <button
-                key={eng.id}
-                type="button"
-                className={`cn-nav-btn ${isActive ? 'active' : ''}`}
-                onClick={() => handleNav('notes', eng.id)}
-                title={`${eng.code} — ${eng.name}`}
-              >
-                <div className="min-w-0">
-                  <div className="text-truncate" style={{ fontSize: '0.81rem' }}>
-                    {eng.name}
-                  </div>
-                  <div style={{ fontSize: '0.67rem', color: 'var(--cn-sidebar-muted)' }}>
-                    {eng.code} · {eng.fiscalYear}
-                  </div>
-                </div>
-                {count > 0 && <span className="cn-nav-badge accent flex-shrink-0">{count}</span>}
-              </button>
-            );
-          })}
-
-          {engagements.length === 0 && (
-            <div className="px-2 py-2 small" style={{ color: 'var(--cn-sidebar-muted)', fontSize: '0.78rem' }}>
-              Sin engagements aún.
-            </div>
-          )}
-
-          {engagements.length > 0 && (
+        {/* Zona desplazable central */}
+        <div className="cn-sidebar-scroll">
+          {/* Workspace */}
+          <div className="cn-sidebar-label mb-1">Workspace</div>
+          <div className="cn-sidebar-group d-flex flex-column gap-1">
             <button
               type="button"
-              className="cn-nav-btn-all"
+              className={`cn-nav-btn ${activeView === 'dashboard' ? 'active' : ''}`}
+              onClick={() => handleNav('dashboard')}
+            >
+              <span className="d-flex align-items-center gap-2">
+                <LayoutDashboard size={15} /> Dashboard
+              </span>
+            </button>
+
+            <button
+              type="button"
+              className={`cn-nav-btn ${activeView === 'notes' && selectedEngagementId === 'all' ? 'active' : ''}`}
+              onClick={() => handleNav('notes', 'all')}
+            >
+              <span className="d-flex align-items-center gap-2">
+                <ClipboardList size={15} /> Todas las Notas
+              </span>
+              <span className="cn-nav-badge">{openCountTotal}</span>
+            </button>
+
+            <button
+              type="button"
+              className={`cn-nav-btn ${activeView === 'engagements' ? 'active' : ''}`}
               onClick={() => handleNav('engagements')}
             >
-              <span>
-                {hiddenCount > 0
-                  ? `Ver todos (+${hiddenCount} más)`
-                  : 'Ver todos los clientes'}
+              <span className="d-flex align-items-center gap-2">
+                <Briefcase size={15} /> Engagements
               </span>
-              <ArrowRight size={13} />
+              <span className="cn-nav-badge">{engagements.length}</span>
             </button>
-          )}
-        </div>
+          </div>
 
-        <hr className="cn-sidebar-divider" />
+          <hr className="cn-sidebar-divider" />
 
-        {/* Dropdown desplegable: Datos & Sync */}
-        <div>
-          <button
-            type="button"
-            className={`cn-dropdown-toggle ${syncOpen ? 'open' : ''}`}
-            onClick={toggleSyncMenu}
-            aria-expanded={syncOpen}
-          >
-            <span className="d-flex align-items-center gap-2">
-              <Database size={14} className="cn-muted" />
-              <span>Datos &amp; Sync</span>
-            </span>
+          {/* Clientes con tope + enlace Ver todos */}
+          <div className="cn-sidebar-group d-flex align-items-center justify-content-between mb-1">
+            <span className="cn-sidebar-label">Clientes</span>
+            <button
+              type="button"
+              className="btn-cn-icon cn-tooltip cn-tooltip-end"
+              style={{ width: 24, height: 24, color: 'var(--cn-accent-text)' }}
+              data-tooltip="Nuevo engagement"
+              aria-label="Nuevo engagement"
+              onClick={() => handleAction(onOpenNewEngagement)}
+            >
+              <Plus size={15} />
+            </button>
+          </div>
 
-            <span className="d-flex align-items-center gap-2">
-              {!syncOpen && notifCount > 0 && (
-                <span className="cn-nav-badge danger">{notifCount}</span>
-              )}
-              {!syncOpen && notifCount === 0 && notifEnabled && (
-                <span className="cn-dot-ok" title="Notificaciones activas" />
-              )}
-              <ChevronDown
-                size={14}
-                className={`cn-dropdown-chevron ${syncOpen ? 'open' : ''}`}
-              />
-            </span>
-          </button>
+          <div className="cn-sidebar-clients d-flex flex-column gap-1">
+            {visibleClients.map((eng) => {
+              const count = notes.filter((n) => n.engagementId === eng.id && n.status !== 'Cleared').length;
+              const isActive = activeView === 'notes' && selectedEngagementId === eng.id;
 
-          <div className={`cn-dropdown-panel ${syncOpen ? 'open' : ''}`}>
-            <div className="cn-dropdown-inner">
-              <div className="cn-dropdown-list">
+              return (
                 <button
+                  key={eng.id}
                   type="button"
-                  className="cn-nav-btn sub"
-                  onClick={() => handleAction(onExportAllXLSX)}
+                  className={`cn-nav-btn ${isActive ? 'active' : ''}`}
+                  onClick={() => handleNav('notes', eng.id)}
+                  title={`${eng.code} — ${eng.name}`}
                 >
-                  <span className="d-flex align-items-center gap-2">
-                    <FileSpreadsheet size={14} className="cn-accent-color" /> Excel Consolidado
-                  </span>
+                  <div className="min-w-0">
+                    <div className="text-truncate" style={{ fontSize: '0.81rem' }}>
+                      {eng.name}
+                    </div>
+                    <div style={{ fontSize: '0.67rem', color: 'var(--cn-sidebar-muted)' }}>
+                      {eng.code} · {eng.fiscalYear}
+                    </div>
+                  </div>
+                  {count > 0 && <span className="cn-nav-badge accent flex-shrink-0">{count}</span>}
                 </button>
+              );
+            })}
 
-                <button
-                  type="button"
-                  className="cn-nav-btn sub"
-                  onClick={() => handleAction(onExportJSON)}
-                >
-                  <span className="d-flex align-items-center gap-2">
-                    <Download size={14} style={{ color: '#60a5fa' }} /> Backup (.json)
-                  </span>
-                </button>
+            {engagements.length === 0 && (
+              <div className="px-2 py-2 small" style={{ color: 'var(--cn-sidebar-muted)', fontSize: '0.78rem' }}>
+                Sin engagements aún.
+              </div>
+            )}
 
-                <button
-                  type="button"
-                  className="cn-nav-btn sub"
-                  onClick={() => handleAction(onTriggerImport)}
-                >
-                  <span className="d-flex align-items-center gap-2">
-                    <Upload size={14} className="cn-muted" /> Restaurar (.json)
-                  </span>
-                </button>
+            {engagements.length > 0 && (
+              <button
+                type="button"
+                className="cn-nav-btn-all"
+                onClick={() => handleNav('engagements')}
+              >
+                <span>
+                  {hiddenCount > 0
+                    ? `Ver todos (+${hiddenCount} más)`
+                    : 'Ver todos los clientes'}
+                </span>
+                <ArrowRight size={13} />
+              </button>
+            )}
+          </div>
 
-                <button
-                  type="button"
-                  className="cn-nav-btn sub"
-                  onClick={() => handleAction(onOpenNotifications)}
-                >
-                  <span className="d-flex align-items-center gap-2">
-                    <Bell
-                      size={14}
-                      style={{ color: notifEnabled ? 'var(--cn-accent-text)' : 'var(--cn-sidebar-muted)' }}
-                    />
-                    Notificaciones
-                  </span>
-                  {notifCount > 0 ? (
-                    <span className="cn-nav-badge danger">{notifCount}</span>
-                  ) : notifEnabled ? (
-                    <span className="cn-dot-ok" />
-                  ) : null}
-                </button>
+          <hr className="cn-sidebar-divider" />
+
+          {/* Dropdown desplegable: Datos & Sync */}
+          <div className="cn-sidebar-sync">
+            <button
+              type="button"
+              className={`cn-dropdown-toggle ${syncOpen ? 'open' : ''}`}
+              onClick={toggleSyncMenu}
+              aria-expanded={syncOpen}
+            >
+              <span className="d-flex align-items-center gap-2">
+                <Database size={14} className="cn-muted" />
+                <span>Datos &amp; Sync</span>
+              </span>
+
+              <span className="d-flex align-items-center gap-2">
+                {!syncOpen && notifCount > 0 && (
+                  <span className="cn-nav-badge danger">{notifCount}</span>
+                )}
+                {!syncOpen && notifCount === 0 && notifEnabled && (
+                  <span className="cn-dot-ok" title="Notificaciones activas" />
+                )}
+                <ChevronDown
+                  size={14}
+                  className={`cn-dropdown-chevron ${syncOpen ? 'open' : ''}`}
+                />
+              </span>
+            </button>
+
+            <div className={`cn-dropdown-panel ${syncOpen ? 'open' : ''}`}>
+              <div className="cn-dropdown-inner">
+                <div className="cn-dropdown-list">
+                  <button
+                    type="button"
+                    className="cn-nav-btn sub"
+                    onClick={() => handleAction(onExportAllXLSX)}
+                  >
+                    <span className="d-flex align-items-center gap-2">
+                      <FileSpreadsheet size={14} className="cn-accent-color" /> Excel Consolidado
+                    </span>
+                  </button>
+
+                  <button
+                    type="button"
+                    className="cn-nav-btn sub"
+                    onClick={() => handleAction(onExportJSON)}
+                  >
+                    <span className="d-flex align-items-center gap-2">
+                      <Download size={14} style={{ color: '#60a5fa' }} /> Backup (.json)
+                    </span>
+                  </button>
+
+                  <button
+                    type="button"
+                    className="cn-nav-btn sub"
+                    onClick={() => handleAction(onTriggerImport)}
+                  >
+                    <span className="d-flex align-items-center gap-2">
+                      <Upload size={14} className="cn-muted" /> Restaurar (.json)
+                    </span>
+                  </button>
+
+                  <button
+                    type="button"
+                    className="cn-nav-btn sub"
+                    onClick={() => handleAction(onOpenNotifications)}
+                  >
+                    <span className="d-flex align-items-center gap-2">
+                      <Bell
+                        size={14}
+                        style={{ color: notifEnabled ? 'var(--cn-accent-text)' : 'var(--cn-sidebar-muted)' }}
+                      />
+                      Notificaciones
+                    </span>
+                    {notifCount > 0 ? (
+                      <span className="cn-nav-badge danger">{notifCount}</span>
+                    ) : notifEnabled ? (
+                      <span className="cn-dot-ok" />
+                    ) : null}
+                  </button>
+                </div>
               </div>
             </div>
           </div>
@@ -300,8 +303,8 @@ export default function Sidebar({
 
         <hr className="cn-sidebar-divider" />
 
-        {/* Footer: Segmented theme toggle + limpiar base */}
-        <div className="d-flex align-items-center gap-2">
+        {/* Footer fijo abajo: Segmented theme toggle + limpiar base */}
+        <div className="cn-sidebar-footer d-flex align-items-center gap-2">
           <div className="cn-theme-switch" role="group" aria-label="Tema de color">
             <button
               type="button"
